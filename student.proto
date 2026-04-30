@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package idl;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "./idl/proto;proto";
+
+message Student {
+  string name = 1;
+  int32 age = 5;
+  bool Gender = 4;
+  float Height = 7;
+  repeated string Locations = 8;
+  map<string, float> scores = 6;
+  google.protobuf.Timestamp Brithday = 9;
+}
+
+message Request {
+    string StudentID = 1;
+}
+
+// 定义接口
+service StudentService {
+  rpc GetStudentInfo (Request) returns (Student);
+}
