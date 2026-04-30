@@ -22,22 +22,15 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// 定义结构体, 字段无论大小写都会被转换成go语言中首字母大写的驼峰命名
 type Student struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// string 类型
-	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	// 整数类型,支持int32和int64
-	Age int32 `protobuf:"varint,5,opt,name=age,proto3" json:"age,omitempty"`
-	// 布尔类型
-	Gender bool `protobuf:"varint,4,opt,name=Gender,proto3" json:"Gender,omitempty"`
-	// 浮点数类型,转换成go语言后为float32类型
-	Height float32 `protobuf:"fixed32,7,opt,name=Height,proto3" json:"Height,omitempty"`
-	// 列表类型 repeated string 表示这是一个string列表[]string
-	Locations []string `protobuf:"bytes,8,rep,name=Locations,proto3" json:"Locations,omitempty"`
-	// map类型, map[string]float32
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Age           int32                  `protobuf:"varint,5,opt,name=age,proto3" json:"age,omitempty"`
+	Gender        bool                   `protobuf:"varint,4,opt,name=Gender,proto3" json:"Gender,omitempty"`
+	Height        float32                `protobuf:"fixed32,7,opt,name=Height,proto3" json:"Height,omitempty"`
+	Locations     []string               `protobuf:"bytes,8,rep,name=Locations,proto3" json:"Locations,omitempty"`
 	Scores        map[string]float32     `protobuf:"bytes,6,rep,name=scores,proto3" json:"scores,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"fixed32,2,opt,name=value"`
-	Brithday      *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=Brithday,proto3" json:"Brithday,omitempty"`
+	Birthday      *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=Birthday,proto3" json:"Birthday,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -114,9 +107,9 @@ func (x *Student) GetScores() map[string]float32 {
 	return nil
 }
 
-func (x *Student) GetBrithday() *timestamppb.Timestamp {
+func (x *Student) GetBirthday() *timestamppb.Timestamp {
 	if x != nil {
-		return x.Brithday
+		return x.Birthday
 	}
 	return nil
 }
@@ -177,7 +170,7 @@ const file_student_proto_rawDesc = "" +
 	"\x06Height\x18\a \x01(\x02R\x06Height\x12\x1c\n" +
 	"\tLocations\x18\b \x03(\tR\tLocations\x120\n" +
 	"\x06scores\x18\x06 \x03(\v2\x18.idl.Student.ScoresEntryR\x06scores\x126\n" +
-	"\bBrithday\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\bBrithday\x1a9\n" +
+	"\bBirthday\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\bBirthday\x1a9\n" +
 	"\vScoresEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x02R\x05value:\x028\x01\"'\n" +
@@ -207,7 +200,7 @@ var file_student_proto_goTypes = []any{
 }
 var file_student_proto_depIdxs = []int32{
 	2, // 0: idl.Student.scores:type_name -> idl.Student.ScoresEntry
-	3, // 1: idl.Student.Brithday:type_name -> google.protobuf.Timestamp
+	3, // 1: idl.Student.Birthday:type_name -> google.protobuf.Timestamp
 	1, // 2: idl.StudentService.GetStudentInfo:input_type -> idl.Request
 	0, // 3: idl.StudentService.GetStudentInfo:output_type -> idl.Student
 	3, // [3:4] is the sub-list for method output_type

@@ -11,7 +11,7 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 )
 
-func TestMain(t *testing.T) {
+func TestGetStudentInfo(t *testing.T) {
 	// grpc.Dial("127.0.0.1:8080", grpc.WithInsecure())
 	conn, err := grpc.NewClient("127.0.0.1:8080", grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {

@@ -13,7 +13,7 @@ message Student {
   float Height = 7;
   repeated string Locations = 8;
   map<string, float> scores = 6;
-  google.protobuf.Timestamp Brithday = 9;
+  google.protobuf.Timestamp Birthday = 9;
 }
 
 message Request {

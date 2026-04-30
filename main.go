@@ -12,7 +12,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
-// 模拟数据
+// GetStudent 模拟数据
 func GetStudent(studentID string) *proto.Student {
 	return &proto.Student{
 		Name:      "test",
@@ -21,7 +21,7 @@ func GetStudent(studentID string) *proto.Student {
 		Height:    180.0,
 		Locations: []string{"上海"},
 		Scores:    map[string]float32{"数学": 88.8},
-		Brithday:  timestamppb.Now(),
+		Birthday:  timestamppb.Now(),
 	}
 }
 
@@ -30,8 +30,7 @@ type StudentService struct {
 	proto.UnimplementedStudentServiceServer
 }
 
-// 需要实现 proto 文件中定义的接口
-// GetStudentInfo 实现
+// GetStudentInfo 需要实现 proto 文件中定义的接口
 func (s *StudentService) GetStudentInfo(ctx context.Context, req *proto.Request) (*proto.Student, error) {
 
 	defer func() {

@@ -28,7 +28,6 @@ const (
 //
 // 定义接口
 type StudentServiceClient interface {
-	// 协议 函数名称 (入参类型) 返回 (返回类型)
 	GetStudentInfo(ctx context.Context, in *Request, opts ...grpc.CallOption) (*Student, error)
 }
 
@@ -56,7 +55,6 @@ func (c *studentServiceClient) GetStudentInfo(ctx context.Context, in *Request, 
 //
 // 定义接口
 type StudentServiceServer interface {
-	// 协议 函数名称 (入参类型) 返回 (返回类型)
 	GetStudentInfo(context.Context, *Request) (*Student, error)
 	mustEmbedUnimplementedStudentServiceServer()
 }
